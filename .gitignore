@@ -1,0 +1,12 @@
+# Private source material: publish only explicitly reviewed website assets.
+/Resumes - 20261015/
+.DS_Store
+**/.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/tmp/
+/output/
+node_modules/

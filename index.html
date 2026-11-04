@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zhenzhou (Carl) Xu — business analytics at Columbia, computer engineering at Illinois, and experience across quality assurance, consulting, and digital operations.">
+  <meta name="theme-color" content="#13294b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23b9d9eb'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='29' font-weight='700' fill='%2313294b'%3Ecx.%3C/text%3E%3C/svg%3E">
+  <title>Carl Xu — Analytics, Engineering &amp; a Human Perspective</title>
+  <style>
+    :root {
+      --navy: #13294b;
+      --blue: #b9d9eb;
+      --blue-dark: #285d7c;
+      --orange: #ff5f05;
+      --orange-dark: #a93d00;
+      --ink: #1e3043;
+      --muted: #526477;
+      --paper: #f8fafb;
+      --white: #fff;
+      --line: #dce5eb;
+      --soft-blue: #eaf3f8;
+      --radius: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-underline-offset: 4px; }
+    button { font: inherit; cursor: pointer; }
+    a, button, summary { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--blue-dark); outline-offset: 5px; border-radius: 3px; }
+    ::selection { background: var(--blue); color: var(--navy); }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { color: var(--navy); }
+    h1, h2 { font-weight: 600; letter-spacing: -.045em; }
+    h3 { font-weight: 650; letter-spacing: -.025em; }
+    ul { padding-left: 20px; margin: 16px 0 0; }
+    li { padding-left: 4px; margin: 8px 0; }
+    li::marker { color: var(--blue-dark); }
+    .wrap { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
+    .skip { position: fixed; top: -100px; left: 18px; z-index: 100; background: var(--navy); color: white; padding: 12px 20px; }
+    .skip:focus { top: 12px; }
+    .header { position: sticky; top: 0; z-index: 20; background: rgba(248,250,251,.97); border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 650; letter-spacing: -.03em; color: var(--navy); white-space: nowrap; }
+    .monogram { display: grid; place-items: center; width: 38px; height: 38px; background: var(--blue); border-radius: 50%; font-size: 14px; letter-spacing: -.06em; }
+    .nav { display: flex; align-items: center; gap: 27px; font-size: 13px; font-weight: 550; }
+    .nav a { text-decoration: none; color: var(--muted); padding-block: 9px; position: relative; white-space: nowrap; }
+    .nav a:hover, .nav a[aria-current="location"] { color: var(--navy); }
+    .nav a[aria-current="location"]::after { content: ""; height: 3px; background: var(--orange); width: 16px; position: absolute; bottom: 0; left: 0; border-radius: 3px; }
+    .nav .connect-link { color: var(--navy); border-bottom: 1px solid var(--navy); }
+    .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--blue-dark); }
+    .hero { padding: 86px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 70px; align-items: center; }
+    .location { display: flex; align-items: center; gap: 9px; }
+    .dot { height: 7px; width: 7px; border-radius: 50%; background: var(--orange); flex: 0 0 auto; }
+    h1 { font-size: clamp(42px, 4.6vw, 64px); line-height: 1.12; margin-top: 24px; }
+    h1 .blue-line { color: var(--blue-dark); }
+    .intro { margin-top: 26px; color: var(--muted); max-width: 560px; font-size: 17px; line-height: 1.8; }
+    .intro strong { color: var(--navy); font-weight: 600; }
+    .hero-links { display: flex; align-items: center; gap: 23px; margin-top: 30px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+    .button { display: inline-flex; gap: 20px; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 7px; text-decoration: none; background: var(--navy); color: white; border: 1px solid var(--navy); transition: background .18s, transform .18s; }
+    .button:hover { background: #23476e; transform: translateY(-2px); }
+    .text-link { text-decoration: none; border-bottom: 1px solid #8ba2b4; padding-bottom: 3px; }
+    .text-link:hover { border-color: var(--orange); }
+    .profile-card { background: var(--soft-blue); border: 1px solid #d2e3ee; border-radius: var(--radius); padding: 31px; position: relative; overflow: hidden; }
+    .profile-card::before { content: ""; height: 5px; position: absolute; top: 0; left: 0; right: 0; background: linear-gradient(to right, var(--blue) 0 82%, var(--orange) 82% 90%, var(--navy) 90%); }
+    .profile-card .eyebrow { margin-bottom: 22px; }
+    .profile-row { border-top: 1px solid #cbdee9; padding: 17px 0; display: grid; grid-template-columns: 25px 1fr; gap: 15px; }
+    .profile-row:last-of-type { padding-bottom: 3px; }
+    .profile-row > span { font: 11px/1.9 ui-monospace, SFMono-Regular, monospace; color: var(--blue-dark); }
+    .profile-row h2 { font-size: 18px; letter-spacing: -.02em; }
+    .profile-row p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .hero-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 49px; margin-top: 45px; border-top: 1px solid var(--line); }
+    .hero-bottom p { color: var(--muted); font-size: 12px; }
+    .detail-toggle { color: var(--blue-dark); background: transparent; border: 0; border-bottom: 1px solid #a7bdcb; padding: 4px 0; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .section { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 40px; padding: 57px 0 65px; border-top: 1px solid var(--line); scroll-margin-top: 8px; }
+    .section-side { align-self: start; position: sticky; top: 118px; }
+    .section-number { font: 11px ui-monospace, SFMono-Regular, monospace; color: var(--blue-dark); display: block; margin-bottom: 12px; }
+    .section-side h2 { font-size: 28px; line-height: 1.15; }
+    .section-side p { font-size: 12px; color: var(--muted); margin-top: 12px; max-width: 150px; }
+    .section-content { min-width: 0; }
+    .school { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 30px; position: relative; overflow: hidden; }
+    .school + .school { margin-top: 18px; }
+    .school::before { content: ""; width: 4px; background: var(--blue); top: 0; bottom: 0; left: 0; position: absolute; }
+    .school.illinois::before { background: var(--orange); }
+    .card-top { display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; }
+    .school h3 { font-size: 21px; line-height: 1.35; }
+    .degree { margin-top: 8px; font-size: 14px; }
+    .meta { color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .card-top > .meta { text-align: right; flex-shrink: 0; }
+    .gpa { font-size: 11px; font-weight: 650; display: inline-block; background: var(--soft-blue); padding: 4px 9px; border-radius: 5px; color: var(--blue-dark); margin-top: 13px; }
+    .illinois .gpa { background: #fff0e7; color: var(--orange-dark); }
+    details { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 13px; }
+    summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--blue-dark); display: flex; justify-content: space-between; align-items: center; gap: 15px; list-style: none; padding: 3px 0; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 20px; font-weight: 400; line-height: 1; flex-shrink: 0; }
+    details[open] > summary::after { content: "−"; }
+    .coursework { color: var(--muted); font-size: 13px; margin-top: 14px; }
+    .coursework li { margin: 5px 0; }
+    .job { padding: 0 0 32px 25px; position: relative; border-left: 1px solid #c8dbe7; margin-left: 4px; }
+    .job:last-child { padding-bottom: 0; }
+    .job::before { content: ""; background: var(--paper); border: 3px solid #88b9d5; border-radius: 50%; width: 11px; height: 11px; left: -6px; top: 7px; }
+    .job + .job { padding-top: 32px; }
+    .job + .job::before { top: 39px; }
+    .job + .job .job-inner { border-top: 1px solid var(--line); padding-top: 28px; }
+    .job + .job::before { top: 68px; }
+    .job h3 { font-size: 21px; line-height: 1.4; }
+    .company { font-size: 13px; color: var(--blue-dark); font-weight: 600; margin-top: 5px; }
+    .job .meta { margin-top: 7px; }
+    .job ul, .project ul { color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .job details { margin-top: 17px; }
+    .job details ul { margin-top: 12px; }
+    .project { border: 1px solid var(--line); background: white; border-radius: var(--radius); padding: 28px 30px; }
+    .project + .project { margin-top: 18px; }
+    .project.featured { background: var(--soft-blue); border-color: #d0e2ec; }
+    .project.featured .eyebrow { margin-bottom: 13px; }
+    .project h3 { font-size: 22px; line-height: 1.35; }
+    .project .meta { margin-top: 9px; }
+    .project .description { font-size: 14px; color: var(--muted); margin-top: 16px; }
+    .tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 20px; }
+    .tag { border: 1px solid #d1e0e9; border-radius: 5px; padding: 3px 8px; color: var(--blue-dark); font-size: 10px; font-weight: 600; }
+    .project.featured .tag { background: rgba(255,255,255,.55); }
+    .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px 30px; }
+    .skill-block { border-top: 2px solid #c2dae8; padding-top: 16px; }
+    .skill-block h3 { font-size: 15px; margin-bottom: 10px; }
+    .skill-block p { font-size: 13px; line-height: 1.9; color: var(--muted); }
+    .learning { background: #fff2e9; border: 1px solid #f3dbcb; border-radius: 12px; padding: 21px 25px; margin-top: 28px; }
+    .learning h3 { color: var(--orange-dark); font-size: 14px; }
+    .learning p { font-size: 12px; color: #754e37; margin-top: 8px; line-height: 1.9; }
+    .contact { padding: 51px 0; background: var(--navy); color: #f0f5f9; border-top: 5px solid var(--blue); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .contact .eyebrow { color: var(--blue); }
+    .contact h2 { font-size: 35px; color: white; margin-top: 10px; }
+    .contact p { font-size: 13px; color: #c4d3e0; margin-top: 10px; max-width: 370px; }
+    .contact-links { display: grid; grid-template-columns: 1fr 1fr; gap: 19px 25px; padding-top: 6px; }
+    .contact-links a { display: block; font-size: 13px; text-decoration: none; }
+    .contact-links a:hover { text-decoration: underline; }
+    .contact-links span { display: block; font-size: 10px; color: #bed4e3; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 5px; }
+    .footer { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding-block: 25px; font-size: 10px; color: var(--muted); }
+    .footer a { text-decoration: none; }
+    .footer-mark { display: flex; align-items: center; gap: 9px; }
+    .footer-mark::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--orange); }
+    @media (min-width: 1400px) { .hero { padding-top: 100px; } }
+    @media (max-width: 980px) {
+      .wrap { width: calc(100% - 56px); }
+      .hero-grid { gap: 35px; grid-template-columns: 1.4fr 1fr; }
+      h1 { font-size: 45px; }
+      .profile-card { padding: 24px; }
+      .nav { gap: 18px; }
+      .section { grid-template-columns: 155px minmax(0,1fr); gap: 28px; }
+      .card-top { display: block; }
+      .card-top > .meta { text-align: left; margin-top: 9px; }
+    }
+    @media (max-width: 720px) {
+      html { scroll-padding-top: 128px; }
+      .wrap { width: calc(100% - 40px); }
+      .header-inner { min-height: 0; flex-wrap: wrap; gap: 0; padding-top: 13px; }
+      .brand { font-size: 15px; }
+      .monogram { height: 30px; width: 30px; font-size: 11px; }
+      .nav { width: 100%; overflow-x: auto; gap: 22px; padding: 10px 1px 11px; scrollbar-width: none; font-size: 11px; }
+      .nav::-webkit-scrollbar { display: none; }
+      .nav .connect-link { margin-left: auto; border-bottom: 0; }
+      .hero { padding: 43px 0 32px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      h1 { font-size: clamp(38px, 7.9vw, 55px); margin-top: 19px; }
+      .intro { font-size: 15px; margin-top: 20px; }
+      .hero-links { gap: 20px; margin-top: 24px; }
+      .profile-card { padding: 24px; }
+      .profile-card .eyebrow { margin-bottom: 12px; }
+      .profile-row { padding-block: 13px; }
+      .hero-bottom { padding-top: 24px; margin-top: 30px; align-items: flex-start; }
+      .hero-bottom p { max-width: 200px; font-size: 11px; }
+      .section { grid-template-columns: 1fr; gap: 25px; padding: 38px 0 43px; }
+      .section-side { position: static; display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: baseline; }
+      .section-number { margin: 0; }
+      .section-side h2 { font-size: 27px; }
+      .section-side p { grid-column: 2; max-width: none; margin-top: 0; }
+      .school, .project { padding: 24px; border-radius: 13px; }
+      .school h3 { font-size: 20px; }
+      .project h3 { font-size: 20px; }
+      .job { padding-left: 20px; }
+      .job h3 { font-size: 20px; }
+      .job ul, .project ul { font-size: 13px; }
+      .skill-grid { gap: 23px; }
+      .learning { padding: 20px; }
+      .contact { padding-block: 35px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 27px; }
+      .contact h2 { font-size: 31px; }
+      .contact-links { gap: 20px; }
+      .footer { padding-block: 21px; align-items: flex-start; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav { gap: 17px; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .contact-links { grid-template-columns: 1fr; }
+      .hero-bottom { display: block; }
+      .hero-bottom p { max-width: none; margin-bottom: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+    @media print {
+      body { font-size: 10pt; color: #000; background: white; }
+      .wrap { width: 100%; }
+      .header, .profile-card, .hero-bottom, .hero-links, .section-side p, .footer { display: none; }
+      .hero { padding: 0 0 20px; }
+      .hero-grid, .section, .contact-inner { display: block; }
+      h1 { font-size: 25pt; }
+      .intro { font-size: 10pt; max-width: none; }
+      .section { padding: 20px 0; }
+      .section-side { position: static; margin-bottom: 15px; }
+      .section-number { display: none; }
+      .school, .project, .learning { break-inside: avoid; background: white !important; }
+      .contact { background: white; color: black; border-top: 1px solid #aaa; padding: 20px 0; }
+      .contact h2, .contact p, .contact .eyebrow, .contact-links span { color: black; }
+      .contact-links { margin-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Carl Xu, back to top"><span class="monogram" aria-hidden="true">cx.</span> Carl Xu</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a class="connect-link" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="home" aria-labelledby="intro-heading">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow location"><span class="dot" aria-hidden="true"></span>Zhenzhou (Carl) Xu · New York, NY</p>
+          <h1 id="intro-heading">Engineering mindset.<br><span class="blue-line">Business perspective.</span></h1>
+          <p class="intro">Hi, I’m <strong>Carl</strong>. I study Business Analytics at Columbia, with a background in Computer Engineering from Illinois. My work brings together data, thoughtful systems, and the people who use them.</p>
+          <div class="hero-links">
+            <a class="button" href="#experience">Explore my experience <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://www.linkedin.com/in/xucarl" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/carl92xu" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="profile-card" aria-label="Background at a glance">
+          <p class="eyebrow">A little about my background</p>
+          <div class="profile-row"><span aria-hidden="true">01</span><div><h2>Analytics &amp; decisions</h2><p>Business Analytics · Columbia University</p></div></div>
+          <div class="profile-row"><span aria-hidden="true">02</span><div><h2>Systems &amp; engineering</h2><p>Computer Engineering · Illinois</p></div></div>
+          <div class="profile-row"><span aria-hidden="true">03</span><div><h2>Quality &amp; collaboration</h2><p>Apple project · Consulting · Digital operations</p></div></div>
+        </aside>
+      </div>
+      <div class="hero-bottom">
+        <p>From low-level systems to a broader business view.</p>
+        <button class="detail-toggle" id="detail-toggle" type="button" hidden>Expand all details <span aria-hidden="true">+</span></button>
+      </div>
+    </section>
+
+    <section class="section wrap" id="education" aria-labelledby="education-heading">
+      <div class="section-side"><span class="section-number">01 /</span><h2 id="education-heading">Education</h2><p>Two disciplines.<br>A connected perspective.</p></div>
+      <div class="section-content">
+        <article class="school">
+          <div class="card-top"><div><h3>Columbia University</h3><p class="degree">Master of Science in Business Analytics</p></div><p class="meta">Aug 2025 – Dec 2026<br>New York, NY</p></div>
+          <span class="gpa">GPA 3.8155 / 4.00</span>
+          <details><summary>Relevant coursework · Columbia</summary><ul class="coursework">
+            <li>Probability, Statistics &amp; Simulation</li><li>Data Analytics; Business Analytics</li><li>Marketing Analytics: A/B testing, attribution modeling, customer segmentation</li><li>Product Management</li><li>Capital Markets &amp; Investments</li><li>Optimization: linear and integer programming</li>
+          </ul></details>
+        </article>
+        <article class="school illinois">
+          <div class="card-top"><div><h3>University of Illinois<br>Urbana-Champaign</h3><p class="degree">Bachelor of Science in Computer Engineering</p></div><p class="meta">Aug 2020 – May 2024<br>Champaign, IL</p></div>
+          <span class="gpa">GPA 3.43 / 4.00</span>
+          <details><summary>Relevant coursework · Illinois</summary><ul class="coursework">
+            <li>Applied Parallel Programming; Artificial Intelligence</li><li>Data Science and Engineering; Data Structures; Discrete Structures</li><li>Computer Systems &amp; Programming</li><li>Calculus III; Differential Equations; Probability</li>
+          </ul></details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="experience" aria-labelledby="experience-heading">
+      <div class="section-side"><span class="section-number">02 /</span><h2 id="experience-heading">Work<br>experience</h2><p>Quality, analysis,<br>and getting things done.</p></div>
+      <div class="section-content">
+        <article class="job">
+          <div class="job-inner"><h3>Linguistic QA Specialist · Apple project</h3>
+            <p class="company">Centific Global Solutions, Inc. / Welocalize, Inc.</p>
+            <p class="meta">Jun 2024 – Jun 2025 · Austin, TX · Same role and project across both employers</p>
+            <ul>
+              <li>Led Simplified Chinese localization, UX copywriting and translation, QA, and UI testing for pre-launch Apple hardware and software, supporting core user-facing products in an ecosystem serving over 1 billion users worldwide.</li>
+              <li>Authored test cases; triaged, prioritized, and verified localization defects and functional issues; conducted regression passes; documented reproduction steps; and tracked fixes with engineering through launch in Agile sprint cycles.</li>
+              <li>Coordinated software-localization initiatives with international engineering, QA, product, and localization teams, managing launch backlogs, timelines, deliverables, target launch dates, and stakeholder status updates.</li>
+            </ul>
+            <details><summary>More about the Apple project</summary><ul>
+              <li>Reviewed and revised in-app UI/UX copy and translations for grammatical accuracy, linguistic precision, consistency, and cultural appropriateness, helping reduce post-launch revision cycles across global releases.</li>
+              <li>Performed structured quality assurance and functional validation on large-scale production systems under tight release timelines, maintaining production data and UI consistency and supporting on-time delivery to global quality standards.</li>
+              <li>Documented issues, resolutions, and edge cases to improve reproducibility and audit readiness; communicated technical findings and risks clearly to technical and non-technical stakeholders.</li>
+            </ul></details>
+          </div>
+        </article>
+        <article class="job">
+          <div class="job-inner"><h3>Summer Intern, Strategic Consulting</h3>
+            <p class="company">Accenture (China) Co., Ltd.</p><p class="meta">Jun 2023 – Aug 2023 · Shanghai, China</p>
+            <ul>
+              <li>Supported project management and development of a next-generation financial system for a national bank, working with cross-functional consulting and technical teams.</li>
+              <li>Analyzed three years of financial and operational KPI data from annual reports using quantitative and qualitative methods. Built Excel models to evaluate customer demand, system and business performance, and alternative scenarios, producing actionable recommendations.</li>
+              <li>Built Excel dashboards and automated reporting templates to track progress, forecast milestones, and communicate analytical findings to senior stakeholders and non-technical audiences.</li>
+            </ul>
+            <details><summary>More about the Accenture internship</summary><ul>
+              <li>Transformed raw KPI datasets into clean, analysis-ready tables; standardized reporting and metric definitions; and clarified data assumptions and metric logic between technical and business stakeholders.</li>
+              <li>Streamlined recurring reporting to reduce manual reconciliation and improve data consistency.</li>
+              <li>Monitored daily progress and prepared weekly client status reports covering milestones, risks, and completion percentages.</li>
+              <li>Coordinated project planning, task management, scheduling, monthly and weekly work plans, progress-data collection, and recurring team and client meetings, aligning deliverables with infrastructure-readiness timelines.</li>
+            </ul></details>
+          </div>
+        </article>
+        <article class="job">
+          <div class="job-inner"><h3>Digital Operations Intern</h3>
+            <p class="company">GF Securities Co., Ltd. · Marketing Development Department</p><p class="meta">Jun 2021 – Jul 2021 · Shanghai, China</p>
+            <ul>
+              <li>Managed online marketing and promotional campaigns across external internet channels and GF’s digital ecosystem for client platforms with a combined reach of over 1 million users.</li>
+              <li>Created live content, verbatim scripts, posters, short videos, broadcast segments, and live-program patches to support customer engagement and revenue goals.</li>
+              <li>Performed statistical analysis of digital-marketing performance to standardize campaign and reporting processes, strengthen digital-platform operations, and improve marketing efficiency.</li>
+            </ul>
+            <details><summary>Broadcast programs supported</summary><p class="coursework">“Fund Managers Face to Face” and “Financial and Economic Early Knowledge.”</p></details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="projects" aria-labelledby="projects-heading">
+      <div class="section-side"><span class="section-number">03 /</span><h2 id="projects-heading">Technical<br>experience</h2><p>Models, systems,<br>and hands-on projects.</p></div>
+      <div class="section-content">
+        <article class="project featured">
+          <p class="eyebrow">Analytics · Investment research</p>
+          <h3>Global Real Estate<br>Investment Strategy Model</h3>
+          <p class="company">Columbia University | MetLife Investment Management</p><p class="meta">Jan 2026 – Present · New York, NY</p>
+          <p class="description">A data-driven framework to evaluate and rank countries and cities across Asia and Europe for real estate investment.</p>
+          <ul>
+            <li>Applied PCA, weighted k-means clustering, regression, and sovereign risk measures to score systematic and idiosyncratic market risks.</li>
+            <li>Aggregated, cleaned, and transformed data from the World Bank, OECD, UN, Heritage Foundation, JLL, and MSCI using Python and R. Engineered features including GDP growth, unemployment, inflation, and population trends.</li>
+            <li>Designed and implemented quantitative risk scoring and scenario analysis to assess investment attractiveness under varying macroeconomic conditions; built an interactive dashboard for side-by-side country comparison.</li>
+          </ul>
+          <details><summary>Data validation &amp; investment collaboration</summary><ul>
+            <li>Implemented data-consistency and schema-integrity checks to support reproducible model runs and scenario simulations.</li>
+            <li>Structured analysis-ready tables and model inputs for scalable updates as new data sources became available, following ELT-style transformation logic.</li>
+            <li>Worked with investment professionals to translate qualitative investment theses into quantitative features and model assumptions for capital-allocation analysis.</li>
+          </ul></details>
+          <div class="tags" aria-label="Project methods"><span class="tag">Python &amp; R</span><span class="tag">PCA &amp; clustering</span><span class="tag">Risk modeling</span><span class="tag">Interactive dashboards</span></div>
+        </article>
+        <article class="project">
+          <h3>Operating System Development Project</h3><p class="meta">Team Leader · Aug 2023 – Dec 2023 · Champaign, IL</p>
+          <p class="description">Led the design, development, testing, integration, and delivery of modular OS components, including paging, device drivers, and system calls, to support user applications in a simulated infrastructure environment.</p>
+          <details><summary>Explore the operating-system project</summary><ul>
+            <li>Implemented and tested a terminal driver in C with buffered input and a real-time clock driver with dynamic frequency adjustment.</li>
+            <li>Oversaw file-system driver design and validation, issue tracking, and integration testing against functional requirements.</li>
+            <li>Planned and scheduled development tasks; coordinated component testing and delivery before integration.</li>
+            <li>Documented architecture, assumptions, edge cases, and limits; used structured modeling and stress testing to validate system behavior, building experience in reproducible technical documentation, timing, and system dynamics.</li>
+          </ul></details>
+          <div class="tags" aria-label="Project technologies"><span class="tag">C</span><span class="tag">x86</span><span class="tag">Drivers &amp; paging</span><span class="tag">Systems validation</span></div>
+        </article>
+        <article class="project">
+          <h3>Spaceship Dodging Meteor Game</h3><p class="company">FPGA Game Development</p><p class="meta">Team Leader · Aug 2022 – Dec 2022 · Champaign, IL</p>
+          <p class="description">Programmed an arcade-style spaceship game in SystemVerilog and C on an FPGA board, combining embedded game logic, hardware integration, and a responsive interface for real-time play.</p>
+          <details><summary>Explore the FPGA game</summary><ul>
+            <li>Implemented keyboard-controlled spaceship movement to dodge meteors falling at varying speeds and locations, with probabilistic obstacle behavior and dynamic difficulty.</li>
+            <li>Built an interface displaying survival time and scores, with full game-state management, collision detection, and game-over handling.</li>
+            <li>Coordinated feature development, testing, and debugging across player controls, game logic, hardware, and UI to deliver a complete playable product.</li>
+          </ul></details>
+          <div class="tags" aria-label="Project technologies"><span class="tag">SystemVerilog</span><span class="tag">C</span><span class="tag">FPGA</span><span class="tag">Hardware + software</span></div>
+        </article>
+        <article class="project">
+          <h3>Personal CentOS Linux Server</h3><p class="meta">Jan 2018 – Aug 2023 · Personal project</p>
+          <p class="description">Repurposed a decommissioned ThinkPad as a Linux server, installing and configuring CentOS for self-hosted services.</p>
+          <details><summary>Explore the home-server setup</summary><ul>
+            <li>Set up a network switch to provide wired Ethernet connectivity for the server.</li>
+            <li>Configured and ran VPN and media-server services on the Linux host for personal use.</li>
+          </ul></details>
+          <div class="tags" aria-label="Project technologies"><span class="tag">CentOS Linux</span><span class="tag">Networking</span><span class="tag">Self-hosting</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="skills" aria-labelledby="skills-heading">
+      <div class="section-side"><span class="section-number">04 /</span><h2 id="skills-heading">Skills</h2><p>The toolkit,<br>and what comes next.</p></div>
+      <div class="section-content">
+        <div class="skill-grid">
+          <div class="skill-block"><h3>ML &amp; data</h3><p>Python · pandas · NumPy · scikit-learn · matplotlib · SQL · R · MATLAB · Excel · Tableau · LLMs</p></div>
+          <div class="skill-block"><h3>Systems &amp; engineering</h3><p>C · C++ · Assembly · SystemVerilog · x86 · Swift · iOS development · FPGA · Linux · CentOS Linux · Intel Quartus · Debugging</p></div>
+          <div class="skill-block"><h3>Analytical methods</h3><p>Data cleaning &amp; validation · Feature engineering · PCA · Weighted k-means clustering · Regression · Risk scoring · Scenario analysis · Linear &amp; integer programming</p></div>
+          <div class="skill-block"><h3>Quality assurance</h3><p>UI testing · Localization QA · Test-case authoring · Defect documentation, tracking &amp; triage · Regression testing · Functional validation · Agile release workflows</p></div>
+          <div class="skill-block"><h3>Tools &amp; collaboration</h3><p>Git · Gurobi · Microsoft Office · Google Workspace / Google Suite · Technical documentation · Project planning &amp; stakeholder communication</p></div>
+          <div class="skill-block"><h3>Language</h3><p>Mandarin Chinese · Native</p></div>
+        </div>
+        <aside class="learning" aria-label="Learning and exploration"><h3>Always room to learn.</h3><p><strong>Actively learning:</strong> PyTorch, NLP and NLP pipelines, Airflow, Looker.<br><strong>On my learning list:</strong> SparkSQL, Metaflow.</p></aside>
+      </div>
+    </section>
+  </main>
+
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="wrap contact-inner">
+      <div><p class="eyebrow">Keep in touch</p><h2 id="contact-heading">Let’s connect.</h2><p>Happy to talk about analytics, engineering,<br>and the space in between.</p></div>
+      <div class="contact-links">
+        <a href="mailto:zx2557@columbia.edu"><span>Email</span>zx2557@columbia.edu <b aria-hidden="true">↗</b></a>
+        <a href="https://www.linkedin.com/in/xucarl" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span>linkedin.com/in/xucarl <b aria-hidden="true">↗</b></a>
+        <a href="https://github.com/carl92xu" target="_blank" rel="noopener noreferrer"><span>GitHub</span>github.com/carl92xu <b aria-hidden="true">↗</b></a>
+      </div>
+    </div>
+  </section>
+  <footer class="wrap footer"><p class="footer-mark">Zhenzhou (Carl) Xu · New York, NY</p><a href="#home">Back to top <span aria-hidden="true">↑</span></a></footer>
+
+  <script>
+    (() => {
+      const details = [...document.querySelectorAll('details')];
+      const toggle = document.getElementById('detail-toggle');
+      const syncToggle = () => {
+        const allOpen = details.every(detail => detail.open);
+        toggle.replaceChildren(document.createTextNode(allOpen ? 'Collapse all details −' : 'Expand all details +'));
+        toggle.setAttribute('aria-label', allOpen ? 'Collapse all coursework, role, and project details' : 'Expand all coursework, role, and project details');
+      };
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        const expand = !details.every(detail => detail.open);
+        details.forEach(detail => { detail.open = expand; });
+        syncToggle();
+      });
+      details.forEach(detail => detail.addEventListener('toggle', syncToggle));
+      syncToggle();
+      const links = [...document.querySelectorAll('.nav a')];
+      const sections = links.map(link => document.querySelector(link.getAttribute('href')));
+      let pending = false;
+      const updateSection = () => {
+        let current = null;
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= 180) current = section;
+        }
+        links.forEach(link => {
+          if (current && link.getAttribute('href') === '#' + current.id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        pending = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!pending) { pending = true; requestAnimationFrame(updateSection); }
+      }, { passive: true });
+      window.addEventListener('resize', updateSection);
+      updateSection();
+      let printState = [];
+      window.addEventListener('beforeprint', () => {
+        printState = details.map(detail => detail.open);
+        details.forEach(detail => { detail.open = true; });
+      });
+      window.addEventListener('afterprint', () => {
+        details.forEach((detail, index) => { detail.open = Boolean(printState[index]); });
+      });
+    })();
+  </script>
+</body>
+</html>
