@@ -100,11 +100,10 @@
     .coursework li { margin: 5px 0; }
     .job { padding: 0 0 32px 25px; position: relative; border-left: 1px solid #c8dbe7; margin-left: 4px; }
     .job:last-child { padding-bottom: 0; }
-    .job::before { content: ""; background: var(--paper); border: 3px solid #88b9d5; border-radius: 50%; width: 11px; height: 11px; left: -6px; top: 7px; }
+    .job::before { content: ""; position: absolute; background: var(--paper); border: 3px solid #88b9d5; border-radius: 50%; width: 11px; height: 11px; left: -6px; top: 9px; }
     .job + .job { padding-top: 32px; }
-    .job + .job::before { top: 39px; }
     .job + .job .job-inner { border-top: 1px solid var(--line); padding-top: 28px; }
-    .job + .job::before { top: 68px; }
+    .job + .job::before { top: 70px; }
     .job h3 { font-size: 21px; line-height: 1.4; }
     .company { font-size: 13px; color: var(--blue-dark); font-weight: 600; margin-top: 5px; }
     .job .meta { margin-top: 7px; }
