@@ -121,7 +121,10 @@
     .groceryride-link { margin-top: 20px; font-size: 13px; font-weight: 600; }
     .groceryride-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 200px)); gap: clamp(10px, 3vw, 24px); margin-top: 24px; }
     .groceryride-gallery figure { margin: 0; }
-    .groceryride-gallery img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .groceryride-gallery img { display: block; width: 100%; height: auto; }
+    .groceryride-gallery .phone-membership { clip-path: inset(1.1% 1% .5% .6% round 20% / 9.6%); }
+    .groceryride-gallery .phone-rewards { clip-path: inset(.6% .8% .6% .6% round 19% / 9.2%); }
+    .groceryride-gallery .phone-booking { clip-path: inset(.5% .5% .7% .6% round 20% / 9.6%); }
     .groceryride-gallery figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; }
     .tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 20px; }
     .tag { border: 1px solid #d1e0e9; border-radius: 5px; padding: 3px 8px; color: var(--blue-dark); font-size: 10px; font-weight: 600; }
@@ -347,15 +350,15 @@
           <a class="button groceryride-link" href="https://repeat-master-70363733.figma.site">Try the Figma prototype <span aria-hidden="true">↗</span></a>
           <div class="groceryride-gallery" role="group" aria-label="GroceryRide prototype screens">
             <figure>
-              <img src="assets/groceryride/link-membership.webp" alt="Rewards partners screen with Stop &amp; Shop GO Rewards selected and a button to link the account" width="520" height="1074" loading="lazy">
+              <img class="phone-membership" src="assets/groceryride/link-membership.webp" alt="Rewards partners screen with Stop &amp; Shop GO Rewards selected and a button to link the account" width="520" height="1074" loading="lazy">
               <figcaption>Link a grocery rewards account</figcaption>
             </figure>
             <figure>
-              <img src="assets/groceryride/earn-credit.webp" alt="Rewards screen showing an earned five-dollar grocery ride credit and a redeem button" width="520" height="1079" loading="lazy">
+              <img class="phone-rewards" src="assets/groceryride/earn-credit.webp" alt="Rewards screen showing an earned five-dollar grocery ride credit and a redeem button" width="520" height="1079" loading="lazy">
               <figcaption>See earned grocery ride credits</figcaption>
             </figure>
             <figure>
-              <img src="assets/groceryride/book-ride.webp" alt="Ride booking screen showing the route home and a five-dollar fare after the grocery credit" width="520" height="1089" loading="lazy">
+              <img class="phone-booking" src="assets/groceryride/book-ride.webp" alt="Ride booking screen showing the route home and a five-dollar fare after the grocery credit" width="520" height="1089" loading="lazy">
               <figcaption>Book a ride at the discounted fare</figcaption>
             </figure>
           </div>
