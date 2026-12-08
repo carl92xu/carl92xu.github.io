@@ -118,7 +118,8 @@
     .project h3 { font-size: 22px; line-height: 1.35; }
     .project .meta { margin-top: 9px; }
     .project .description { font-size: 14px; color: var(--muted); margin-top: 16px; }
-    .groceryride-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: clamp(10px, 3vw, 24px); margin-top: 24px; }
+    .groceryride-link { margin-top: 20px; font-size: 13px; font-weight: 600; }
+    .groceryride-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 200px)); gap: clamp(10px, 3vw, 24px); margin-top: 24px; }
     .groceryride-gallery figure { margin: 0; }
     .groceryride-gallery img { display: block; width: 100%; height: auto; border-radius: 12px; }
     .groceryride-gallery figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; }
@@ -183,6 +184,7 @@
       .school, .project { padding: 24px; border-radius: 13px; }
       .school h3 { font-size: 20px; }
       .project h3 { font-size: 20px; }
+      .groceryride-gallery { grid-template-columns: repeat(2, minmax(0, 200px)); }
       .job { padding-left: 20px; }
       .job h3 { font-size: 20px; }
       .job ul, .project ul { font-size: 13px; }
@@ -342,6 +344,7 @@
           <p class="meta">Human-Centered Design &amp; Innovation · Fall 2026 · Team project</p>
           <p class="description">GroceryRide is a student-designed concept that turns qualifying supermarket purchases into Lyft ride credits, giving New Yorkers who shop without a car a more affordable way to get their groceries home.</p>
           <p class="description">In interviews, shoppers described leaving heavy items behind or splitting their shopping across multiple trips. I worked with my team to turn those findings into a prototype where shoppers link a store loyalty account, earn credit on qualifying purchases, and see their discounted fare before booking.</p>
+          <a class="button groceryride-link" href="https://repeat-master-70363733.figma.site">Try the Figma prototype <span aria-hidden="true">↗</span></a>
           <div class="groceryride-gallery" role="group" aria-label="GroceryRide prototype screens">
             <figure>
               <img src="assets/groceryride/link-membership.webp" alt="Rewards partners screen with Stop &amp; Shop GO Rewards selected and a button to link the account" width="520" height="1074" loading="lazy">
@@ -349,7 +352,11 @@
             </figure>
             <figure>
               <img src="assets/groceryride/earn-credit.webp" alt="Rewards screen showing an earned five-dollar grocery ride credit and a redeem button" width="520" height="1079" loading="lazy">
-              <figcaption>Redeem credit toward a ride home</figcaption>
+              <figcaption>See earned grocery ride credits</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/groceryride/book-ride.webp" alt="Ride booking screen showing the route home and a five-dollar fare after the grocery credit" width="520" height="1089" loading="lazy">
+              <figcaption>Book a ride at the discounted fare</figcaption>
             </figure>
           </div>
         </article>
